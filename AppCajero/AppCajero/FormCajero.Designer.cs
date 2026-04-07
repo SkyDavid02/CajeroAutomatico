@@ -60,6 +60,7 @@
             this.label7 = new System.Windows.Forms.Label();
             this.lblTitular = new System.Windows.Forms.Label();
             this.lblConsultaNro = new System.Windows.Forms.Label();
+            this.lblDepositar = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -382,7 +383,6 @@
             this.btnAction7.BackgroundImage = global::AppCajero.Properties.Resources.btn_rigth;
             this.btnAction7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnAction7.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnAction7.Enabled = false;
             this.btnAction7.FlatAppearance.BorderSize = 0;
             this.btnAction7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAction7.ForeColor = System.Drawing.Color.Transparent;
@@ -391,6 +391,7 @@
             this.btnAction7.Size = new System.Drawing.Size(42, 24);
             this.btnAction7.TabIndex = 22;
             this.btnAction7.UseVisualStyleBackColor = true;
+            this.btnAction7.Click += new System.EventHandler(this.btnAction7_Click);
             // 
             // btnCerrar
             // 
@@ -508,9 +509,9 @@
             this.lblTitular.Image = ((System.Drawing.Image)(resources.GetObject("lblTitular.Image")));
             this.lblTitular.Location = new System.Drawing.Point(191, 310);
             this.lblTitular.Name = "lblTitular";
-            this.lblTitular.Size = new System.Drawing.Size(161, 14);
+            this.lblTitular.Size = new System.Drawing.Size(129, 14);
             this.lblTitular.TabIndex = 31;
-            this.lblTitular.Text = "Luis David Huertas Redondo";
+            this.lblTitular.Text = "Juan David Perez Avila";
             // 
             // lblConsultaNro
             // 
@@ -525,6 +526,19 @@
             this.lblConsultaNro.TabIndex = 32;
             this.lblConsultaNro.Text = "Consulta nro. cuenta";
             // 
+            // lblDepositar
+            // 
+            this.lblDepositar.AutoSize = true;
+            this.lblDepositar.BackColor = System.Drawing.Color.Transparent;
+            this.lblDepositar.Font = new System.Drawing.Font("Arial", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDepositar.ForeColor = System.Drawing.Color.White;
+            this.lblDepositar.Image = ((System.Drawing.Image)(resources.GetObject("lblDepositar.Image")));
+            this.lblDepositar.Location = new System.Drawing.Point(311, 407);
+            this.lblDepositar.Name = "lblDepositar";
+            this.lblDepositar.Size = new System.Drawing.Size(60, 14);
+            this.lblDepositar.TabIndex = 33;
+            this.lblDepositar.Text = "Depositar";
+            // 
             // FormCajero
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -533,6 +547,8 @@
             this.BackgroundImage = global::AppCajero.Properties.Resources.cajero;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(686, 697);
+            this.Controls.Add(this.btnAction7);
+            this.Controls.Add(this.lblDepositar);
             this.Controls.Add(this.lblConsultaNro);
             this.Controls.Add(this.lblTitular);
             this.Controls.Add(this.label7);
@@ -543,7 +559,6 @@
             this.Controls.Add(this.lblRetirSaldo);
             this.Controls.Add(this.lblConsulSaldo);
             this.Controls.Add(this.btnCerrar);
-            this.Controls.Add(this.btnAction7);
             this.Controls.Add(this.btnAction6);
             this.Controls.Add(this.btnAction5);
             this.Controls.Add(this.btnAction4);
@@ -608,5 +623,6 @@
         public System.Windows.Forms.Label label7;
         public System.Windows.Forms.Label lblTitular;
         public System.Windows.Forms.Label lblConsultaNro;
+        public System.Windows.Forms.Label lblDepositar;
     }
 }

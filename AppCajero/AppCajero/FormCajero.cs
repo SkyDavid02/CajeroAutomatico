@@ -117,5 +117,15 @@ namespace AppCajero
                 }
             }
         }
+
+        // Depositar saldo
+        protected virtual void btnAction7_Click(object sender, EventArgs e)
+        {
+            sonido();
+            this.Hide();
+            FormOpciones formOpciones = new FormOpciones(3, cuenta); // DepoSsito
+            formOpciones.ShowDialog();
+            this.Close();
+        }
     }
 }

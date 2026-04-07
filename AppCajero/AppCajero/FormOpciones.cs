@@ -29,8 +29,10 @@ namespace AppCajero
             this.op = op;
             if (op == 1)
                 lbltitle.Text = "Seleccione monto de retiro";
-            else
+            else if (op == 2)
                 lbltitle.Text = "Seleccione monto de transferencia";
+            else if (op == 3)
+                lbltitle.Text = "Seleccione monto de depósito";
         }
         
         protected override void btnAction1_Click(object sender, EventArgs e)
@@ -63,7 +65,7 @@ namespace AppCajero
             procesarPago(op, 500000);
         }
 
-        void btnAction7_Click(object sender, EventArgs e)
+        protected override void btnAction7_Click(object sender, EventArgs e)
         {
             procesarPago(op, 600000);
         }
@@ -100,9 +102,12 @@ namespace AppCajero
         public void procesarPago(int op, double cantidad)
         {
             sonido();
-            if (op == 1)
+
+            if (op == 1) // Retiro
+            {
                 retirar(cantidad);
-            else
+            }
+            else if (op == 2) // Transferencia
             {
                 if (cantidad > cuenta.Saldo)
                     MessageBox.Show("Fondos insuficientes");
@@ -113,6 +118,14 @@ namespace AppCajero
                     formTransfer.ShowDialog();
                     this.Close();
                 }
+            }
+            else if (op == 3) // Deposito
+            {
+                MessageBox.Show(cuenta.depositarSaldo(cantidad));
+                this.Hide();
+                FormCajero formCajero = new FormCajero(cuenta);
+                formCajero.ShowDialog();
+                this.Close();
             }
         }
     }

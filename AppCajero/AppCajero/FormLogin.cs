@@ -26,11 +26,11 @@ namespace AppCajero
             sesiones++;
             if (sesiones == 1)
             {
-                Cliente cliente = new Cliente("Luis David Huertas Redondo", 1000999999, "123");
+                Cliente cliente = new Cliente("Juan David Perez Avila", 1000999999, "123");
                 Cuenta cuenta = new Cuenta(cliente, 1200000, 1234567890, 0425, 200);
                 Banco.agregar(cuenta);
 
-                Cliente cliente2 = new Cliente("Shanon Martinez Gomez", 1000941682, "123");
+                Cliente cliente2 = new Cliente("Omar Alberto Landey Manzo", 1000941682, "123");
                 Cuenta cuenta2 = new Cuenta(cliente2, 2300000, 1234567891, 0425, 100);
                 Banco.agregar(cuenta2);
             }

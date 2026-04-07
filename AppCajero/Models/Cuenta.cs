@@ -55,6 +55,19 @@ namespace Models
                 return "No se permiten valores negativos.";
         }
 
+        public string depositarSaldo(double cantidad)
+        {
+            if (cantidad > 0)
+            {
+                this.saldo += cantidad;
+                return $"Depósito exitoso de $ {darFormato(cantidad)} pesos.";
+            }
+            else
+            {
+                return "No se permiten valores negativos.";
+            }
+        }
+
         public string consultarSaldo()
         {
             return $"$ {darFormato(this.saldo)}";

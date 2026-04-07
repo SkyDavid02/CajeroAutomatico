@@ -22,8 +22,10 @@ namespace AppCajero
             this.op = op;
             if (op == 1)
                 lblPago.Text = "Por favor digita el monto a retirar";
-            else
+            else if (op == 2)
                 lblPago.Text = "Por favor digita el monto a transferir";
+            else if (op == 3)
+                lblPago.Text = "Por favor digita el monto a depositar";
         }
 
         public FormPago()
@@ -94,19 +96,22 @@ namespace AppCajero
         public new void btnEnter_Click(object sender, EventArgs e)
         {
             sonido();
+
             if (!String.IsNullOrEmpty(txtMonto.Text))
             {
-                if ( op == 1)
+                double cantidad = double.Parse(txtMonto.Text);
+
+                if (op == 1) // Retiro
                 {
-                    MessageBox.Show(this.cuenta.retirarSaldo(double.Parse(txtMonto.Text)));
+                    MessageBox.Show(this.cuenta.retirarSaldo(cantidad));
+
                     this.Hide();
                     FormCajero formCajero = new FormCajero(this.cuenta);
                     formCajero.ShowDialog();
                     this.Close();
                 }
-                else
+                else if (op == 2) // Transferencia
                 {
-                    double cantidad = double.Parse(txtMonto.Text);
                     if (cantidad <= this.cuenta.Saldo)
                     {
                         this.Hide();
@@ -114,10 +119,25 @@ namespace AppCajero
                         formTransfer.ShowDialog();
                         this.Close();
                     }
+                    else
+                    {
+                        MessageBox.Show("Fondos insuficientes");
+                    }
+                }
+                else if (op == 3) // 💰 DEPÓSITO
+                {
+                    MessageBox.Show(this.cuenta.depositarSaldo(cantidad));
+
+                    this.Hide();
+                    FormCajero formCajero = new FormCajero(this.cuenta);
+                    formCajero.ShowDialog();
+                    this.Close();
                 }
             }
             else
-                MessageBox.Show("Digita el monto a retirar", "Atención!");
+            {
+                MessageBox.Show("Digita el monto", "Atención!");
+            }
         }
 
         public new void btnClear_Click(object sender, EventArgs e)
