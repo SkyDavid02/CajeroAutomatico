@@ -8,6 +8,8 @@ namespace Models
 {
     public class Banco
     {
+
+        // estamos haciendo pruebicas en ramita dany
         public static List<Cuenta> cuentas = new List<Cuenta>();
 
         public static double retiroDiario = 2000000;
